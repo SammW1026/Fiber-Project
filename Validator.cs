@@ -47,6 +47,8 @@ public static class Validator
                     // A cable that feeds another splitter gets its endpoint from that splitter.
                     if (string.IsNullOrWhiteSpace(cable.Endpoint) && string.IsNullOrWhiteSpace(cable.Feeds))
                         errors.Add($"{where}: the cable on port {cable.Port} has no endpoint.");
+                    if (cable.LengthFt is < 0)
+                        errors.Add($"{where}: the cable on port {cable.Port} has a negative length ({cable.LengthFt} ft).");
                 }
             }
         }

@@ -21,6 +21,12 @@ public static class NetworkFile
 
     public static void Save(Network net, string path)
     {
+        // Blank optional fields are left out of the file instead of saved as "".
+        foreach (var c in net.Pedestals.SelectMany(p => p.Splitters).SelectMany(s => s.Cables))
+        {
+            if (string.IsNullOrWhiteSpace(c.Feeds)) c.Feeds = null;
+            if (string.IsNullOrWhiteSpace(c.Notes)) c.Notes = null;
+        }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         File.WriteAllText(path, JsonSerializer.Serialize(net, WriteOptions));
     }

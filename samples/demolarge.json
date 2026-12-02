@@ -15,25 +15,31 @@
               "port": 1,
               "label": "CBL#1-01",
               "endpoint": "PON1_1 splitter",
-              "feeds": "PON1_1"
+              "feeds": "PON1_1",
+              "lengthFt": 880
             },
             {
               "port": 2,
               "label": "CBL#1-02",
               "endpoint": "PON1_2 splitter",
-              "feeds": "PON1_2"
+              "feeds": "PON1_2",
+              "lengthFt": 450,
+              "notes": "bored under County Rd 12"
             },
             {
               "port": 3,
               "label": "CBL#1-03",
               "endpoint": "PON1_3 splitter",
-              "feeds": "PON1_3"
+              "feeds": "PON1_3",
+              "lengthFt": 300
             },
             {
               "port": 4,
               "label": "CBL#1-04",
               "endpoint": "PON1_4 splitter",
-              "feeds": "PON1_4"
+              "feeds": "PON1_4",
+              "lengthFt": 300,
+              "notes": "aerial span on pole line"
             }
           ]
         },
@@ -45,122 +51,147 @@
             {
               "port": 1,
               "label": "CBL#2-01",
-              "endpoint": "Shop"
+              "endpoint": "Shop",
+              "lengthFt": 405,
+              "notes": "conduit shared with power"
             },
             {
               "port": 2,
               "label": "CBL#2-02",
-              "endpoint": "Office"
+              "endpoint": "Office",
+              "lengthFt": 325
             },
             {
               "port": 3,
               "label": "CBL#2-03",
-              "endpoint": "Lot 103"
+              "endpoint": "Lot 103",
+              "lengthFt": 170
             },
             {
               "port": 4,
               "label": "CBL#2-04",
-              "endpoint": "Lot 104"
+              "endpoint": "Lot 104",
+              "lengthFt": 115
             },
             {
               "port": 5,
               "label": "CBL#2-05",
-              "endpoint": "Lot 105"
+              "endpoint": "Lot 105",
+              "lengthFt": 330
             },
             {
               "port": 6,
               "label": "CBL#2-06",
-              "endpoint": "Lot 106"
+              "endpoint": "Lot 106",
+              "lengthFt": 230
             },
             {
               "port": 7,
               "label": "CBL#2-07",
-              "endpoint": "Lot 107"
+              "endpoint": "Lot 107",
+              "lengthFt": 375
             },
             {
               "port": 8,
               "label": "CBL#2-08",
-              "endpoint": "Lot 108"
+              "endpoint": "Lot 108",
+              "lengthFt": 200
             },
             {
               "port": 9,
               "label": "CBL#2-09",
-              "endpoint": "Lot 109"
+              "endpoint": "Lot 109",
+              "lengthFt": 180
             },
             {
               "port": 10,
               "label": "CBL#2-10",
-              "endpoint": "Lot 110"
+              "endpoint": "Lot 110",
+              "lengthFt": 255
             },
             {
               "port": 11,
               "label": "CBL#2-11",
-              "endpoint": "Lot 111"
+              "endpoint": "Lot 111",
+              "lengthFt": 360
             },
             {
               "port": 12,
               "label": "CBL#2-12",
-              "endpoint": "Lot 112"
+              "endpoint": "Lot 112",
+              "lengthFt": 285
             },
             {
               "port": 13,
               "label": "CBL#2-13",
-              "endpoint": "Lot 113"
+              "endpoint": "Lot 113",
+              "lengthFt": 155
             },
             {
               "port": 14,
               "label": "CBL#2-14",
-              "endpoint": "Lot 114"
+              "endpoint": "Lot 114",
+              "lengthFt": 125
             },
             {
               "port": 15,
               "label": "CBL#2-15",
-              "endpoint": "Lot 115"
+              "endpoint": "Lot 115",
+              "lengthFt": 290
             },
             {
               "port": 16,
               "label": "CBL#2-16",
-              "endpoint": "Lot 116"
+              "endpoint": "Lot 116",
+              "lengthFt": 265
             },
             {
               "port": 17,
               "label": "CBL#2-17",
-              "endpoint": "Lot 117"
+              "endpoint": "Lot 117",
+              "lengthFt": 85
             },
             {
               "port": 18,
               "label": "CBL#2-18",
-              "endpoint": "Lot 118"
+              "endpoint": "Lot 118",
+              "lengthFt": 95
             },
             {
               "port": 19,
               "label": "CBL#2-19",
-              "endpoint": "Lot 119"
+              "endpoint": "Lot 119",
+              "lengthFt": 320
             },
             {
               "port": 20,
               "label": "CBL#2-20",
-              "endpoint": "Lot 120"
+              "endpoint": "Lot 120",
+              "lengthFt": 175
             },
             {
               "port": 21,
               "label": "CBL#2-21",
-              "endpoint": "Lot 121"
+              "endpoint": "Lot 121",
+              "lengthFt": 100
             },
             {
               "port": 22,
               "label": "CBL#2-22",
-              "endpoint": "Lot 122"
+              "endpoint": "Lot 122",
+              "lengthFt": 250
             },
             {
               "port": 23,
               "label": "CBL#2-23",
-              "endpoint": "Lot 123"
+              "endpoint": "Lot 123",
+              "lengthFt": 230
             },
             {
               "port": 24,
               "label": "CBL#2-24",
-              "endpoint": "Church"
+              "endpoint": "Church",
+              "lengthFt": 60
             }
           ]
         }
@@ -177,68 +208,81 @@
             {
               "port": 1,
               "label": "CBL#3-01",
-              "endpoint": "Lot 201"
+              "endpoint": "Lot 201",
+              "lengthFt": 390
             },
             {
               "port": 2,
               "label": "CBL#3-02",
-              "endpoint": "Lot 202"
+              "endpoint": "Lot 202",
+              "lengthFt": 220
             },
             {
               "port": 3,
               "label": "CBL#3-03",
-              "endpoint": "Lot 203"
+              "endpoint": "Lot 203",
+              "lengthFt": 200
             },
             {
               "port": 4,
               "label": "CBL#3-04",
-              "endpoint": "Lot 204"
+              "endpoint": "Lot 204",
+              "lengthFt": 65
             },
             {
               "port": 5,
               "label": "CBL#3-05",
-              "endpoint": "Lot 205"
+              "endpoint": "Lot 205",
+              "lengthFt": 280
             },
             {
               "port": 6,
               "label": "CBL#3-06",
-              "endpoint": "Lot 206"
+              "endpoint": "Lot 206",
+              "lengthFt": 325
             },
             {
               "port": 7,
               "label": "CBL#3-07",
-              "endpoint": "Lot 207"
+              "endpoint": "Lot 207",
+              "lengthFt": 305
             },
             {
               "port": 8,
               "label": "CBL#3-08",
-              "endpoint": "Lot 208"
+              "endpoint": "Lot 208",
+              "lengthFt": 130
             },
             {
               "port": 9,
               "label": "CBL#3-09",
-              "endpoint": "Lot 209"
+              "endpoint": "Lot 209",
+              "lengthFt": 150
             },
             {
               "port": 10,
               "label": "CBL#3-10",
-              "endpoint": "Lot 210"
+              "endpoint": "Lot 210",
+              "lengthFt": 165
             },
             {
               "port": 11,
               "label": "CBL#3-11",
-              "endpoint": "Lot 211"
+              "endpoint": "Lot 211",
+              "lengthFt": 340
             },
             {
               "port": 12,
               "label": "CBL#3-12",
-              "endpoint": "School"
+              "endpoint": "School",
+              "lengthFt": 190
             },
             {
               "port": 13,
               "label": "CBL#3-13",
               "endpoint": "PON1_2A splitter",
-              "feeds": "PON1_2A"
+              "feeds": "PON1_2A",
+              "lengthFt": 450
             }
           ]
         }
@@ -255,32 +299,38 @@
             {
               "port": 1,
               "label": "CBL#4-01",
-              "endpoint": "Lot 251"
+              "endpoint": "Lot 251",
+              "lengthFt": 355
             },
             {
               "port": 2,
               "label": "CBL#4-02",
-              "endpoint": "Lot 252"
+              "endpoint": "Lot 252",
+              "lengthFt": 175
             },
             {
               "port": 3,
               "label": "CBL#4-03",
-              "endpoint": "Lot 253"
+              "endpoint": "Lot 253",
+              "lengthFt": 410
             },
             {
               "port": 4,
               "label": "CBL#4-04",
-              "endpoint": "Lot 254"
+              "endpoint": "Lot 254",
+              "lengthFt": 115
             },
             {
               "port": 5,
               "label": "CBL#4-05",
-              "endpoint": "Lot 255"
+              "endpoint": "Lot 255",
+              "lengthFt": 140
             },
             {
               "port": 6,
               "label": "CBL#4-06",
-              "endpoint": "Lot 256"
+              "endpoint": "Lot 256",
+              "lengthFt": 115
             }
           ]
         }
@@ -297,102 +347,122 @@
             {
               "port": 1,
               "label": "CBL#5-01",
-              "endpoint": "Lot 301"
+              "endpoint": "Lot 301",
+              "lengthFt": 380
             },
             {
               "port": 2,
               "label": "CBL#5-02",
-              "endpoint": "Lot 302"
+              "endpoint": "Lot 302",
+              "lengthFt": 90
             },
             {
               "port": 3,
               "label": "CBL#5-03",
-              "endpoint": "Lot 303"
+              "endpoint": "Lot 303",
+              "lengthFt": 330
             },
             {
               "port": 4,
               "label": "CBL#5-04",
-              "endpoint": "Lot 304"
+              "endpoint": "Lot 304",
+              "lengthFt": 370
             },
             {
               "port": 5,
               "label": "CBL#5-05",
-              "endpoint": "Lot 305"
+              "endpoint": "Lot 305",
+              "lengthFt": 385
             },
             {
               "port": 6,
               "label": "CBL#5-06",
-              "endpoint": "Lot 306"
+              "endpoint": "Lot 306",
+              "lengthFt": 285
             },
             {
               "port": 7,
               "label": "CBL#5-07",
-              "endpoint": "Lot 307"
+              "endpoint": "Lot 307",
+              "lengthFt": 400
             },
             {
               "port": 8,
               "label": "CBL#5-08",
-              "endpoint": "Lot 308"
+              "endpoint": "Lot 308",
+              "lengthFt": 225
             },
             {
               "port": 9,
               "label": "CBL#5-09",
-              "endpoint": "Lot 309"
+              "endpoint": "Lot 309",
+              "lengthFt": 305
             },
             {
               "port": 10,
               "label": "CBL#5-10",
-              "endpoint": "Lot 310"
+              "endpoint": "Lot 310",
+              "lengthFt": 155
             },
             {
               "port": 11,
               "label": "CBL#5-11",
-              "endpoint": "Lot 311"
+              "endpoint": "Lot 311",
+              "lengthFt": 400
             },
             {
               "port": 12,
               "label": "CBL#5-12",
-              "endpoint": "Lot 312"
+              "endpoint": "Lot 312",
+              "lengthFt": 180
             },
             {
               "port": 13,
               "label": "CBL#5-13",
-              "endpoint": "Lot 313"
+              "endpoint": "Lot 313",
+              "lengthFt": 415
             },
             {
               "port": 14,
               "label": "CBL#5-14",
-              "endpoint": "Lot 314"
+              "endpoint": "Lot 314",
+              "lengthFt": 320
             },
             {
               "port": 15,
               "label": "CBL#5-15",
-              "endpoint": "Lot 315"
+              "endpoint": "Lot 315",
+              "lengthFt": 280
             },
             {
               "port": 16,
               "label": "CBL#5-16",
-              "endpoint": "Lot 316"
+              "endpoint": "Lot 316",
+              "lengthFt": 365
             },
             {
               "port": 17,
               "label": "CBL#5-17",
-              "endpoint": "Lot 317"
+              "endpoint": "Lot 317",
+              "lengthFt": 350
             },
             {
               "port": 18,
               "label": "CBL#5-18",
-              "endpoint": "Lot 318"
+              "endpoint": "Lot 318",
+              "lengthFt": 300
             },
             {
               "port": 19,
               "label": "CBL#5-19",
-              "endpoint": "Lot 319"
+              "endpoint": "Lot 319",
+              "lengthFt": 275
             },
             {
               "port": 20,
               "label": "CBL#5-20",
-              "endpoint": "Dairy Barn"
+              "endpoint": "Dairy Barn",
+              "lengthFt": 410
             }
           ]
         }
@@ -409,37 +479,44 @@
             {
               "port": 1,
               "label": "CBL#6-01",
-              "endpoint": "Lot 401"
+              "endpoint": "Lot 401",
+              "lengthFt": 195
             },
             {
               "port": 2,
               "label": "CBL#6-02",
-              "endpoint": "Lot 402"
+              "endpoint": "Lot 402",
+              "lengthFt": 265
             },
             {
               "port": 3,
               "label": "CBL#6-03",
-              "endpoint": "Lot 403"
+              "endpoint": "Lot 403",
+              "lengthFt": 270
             },
             {
               "port": 4,
               "label": "CBL#6-04",
-              "endpoint": "Lot 404"
+              "endpoint": "Lot 404",
+              "lengthFt": 370
             },
             {
               "port": 5,
               "label": "CBL#6-05",
-              "endpoint": "Lot 405"
+              "endpoint": "Lot 405",
+              "lengthFt": 235
             },
             {
               "port": 6,
               "label": "CBL#6-06",
-              "endpoint": "Lot 406"
+              "endpoint": "Lot 406",
+              "lengthFt": 130
             },
             {
               "port": 7,
               "label": "CBL#6-07",
-              "endpoint": "Hog Barn"
+              "endpoint": "Hog Barn",
+              "lengthFt": 280
             },
             {
               "port": 8,

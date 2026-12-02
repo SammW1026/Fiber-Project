@@ -1,7 +1,7 @@
 namespace FiberBlueprint;
 
 // Interactive console builder: asks questions and builds a Network without
-// writing JSON by hand. First step toward a full graphical editor.
+// writing JSON by hand. (The editor window, --gui, is the graphical version.)
 // Reads from any TextReader so it can be driven by a script in tests.
 public class Builder
 {
@@ -117,6 +117,14 @@ public class Builder
                 cable.Endpoint = Ask("      Endpoint (house, building...)");
             }
             cable.Connector = Ask("      Connector", "SC-APC");
+            while (true)
+            {
+                string len = Ask("      Length in feet (blank if unknown)");
+                if (len.Length == 0) break;
+                if (double.TryParse(len, out double ft) && ft >= 0) { cable.LengthFt = ft; break; }
+                output.WriteLine("      Length must be a number of feet, e.g. 350.");
+                if (endOfInput) break;
+            }
             sp.Cables.Add(cable);
         }
     }

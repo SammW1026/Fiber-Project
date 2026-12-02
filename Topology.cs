@@ -67,4 +67,29 @@ public class Topology
     }
 
     public bool IsDrop(Cable c) => string.IsNullOrWhiteSpace(c.Feeds);
+
+    // Sort key that puts splitters in signal order: the index of the first splitter
+    // in its chain, then the port taken at each step down. Sorting splitters by this
+    // key keeps sibling splitters in port order, so overview lines cross less.
+    public List<int> FeedPath(Splitter s)
+    {
+        var ports = new List<int>();
+        var seen = new HashSet<Splitter> { s };
+        var cur = s;
+        while (FedBy.TryGetValue(cur, out var link) && seen.Add(link.From.Splitter))
+        {
+            ports.Add(link.Cable.Port);
+            cur = link.From.Splitter;
+        }
+        ports.Add(All.FindIndex(r => r.Splitter == cur));
+        ports.Reverse();
+        return ports;
+    }
+
+    public static int CompareFeedPaths(List<int> a, List<int> b)
+    {
+        for (int i = 0; i < Math.Min(a.Count, b.Count); i++)
+            if (a[i] != b[i]) return a[i].CompareTo(b[i]);
+        return a.Count.CompareTo(b.Count);
+    }
 }

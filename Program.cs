@@ -1,14 +1,21 @@
+using System.Runtime.InteropServices;
 using System.Text.Json;
+using FiberBlueprint.Gui;
 
 namespace FiberBlueprint;
 
 public static class Program
 {
     // Exit codes: 0=OK, 1=input invalid, 2=usage/file error.
+    [STAThread]
     public static int Main(string[] args)
     {
         var flags = args.Where(a => a.StartsWith("--")).Select(a => a.ToLowerInvariant()).ToHashSet();
         var files = args.Where(a => !a.StartsWith("--")).ToList();
+
+        // No arguments (double-click / Run button) or --gui: open the editor window.
+        if (args.Length == 0 || flags.Contains("--gui"))
+            return RunGui(files.FirstOrDefault());
 
         if (flags.Contains("--help") || (files.Count == 0 && !flags.Contains("--new")))
         {
@@ -16,7 +23,7 @@ public static class Program
             return files.Count == 0 && !flags.Contains("--help") ? 2 : 0;
         }
 
-        var unknown = flags.Except(new[] { "--new", "--check", "--no-overview", "--no-schedule", "--help" }).ToList();
+        var unknown = flags.Except(new[] { "--new", "--check", "--no-overview", "--no-schedule", "--png", "--help" }).ToList();
         if (unknown.Count > 0)
         {
             Console.WriteLine($"Unknown option(s): {string.Join(", ", unknown)}");
@@ -45,13 +52,40 @@ public static class Program
             Overview = !flags.Contains("--no-overview"),
             Schedule = !flags.Contains("--no-schedule"),
         };
-        return Render(net, outputPath, opts);
+        int result = Render(net, outputPath, opts);
+        if (result == 0 && flags.Contains("--png")) result = WritePngs(net, outputPath, opts);
+        return result;
+    }
+
+    [DllImport("kernel32.dll")] static extern bool FreeConsole();
+    [DllImport("kernel32.dll")] static extern uint GetConsoleProcessList(uint[] list, uint count);
+
+    static int RunGui(string? path)
+    {
+        // Hide the console window when it belongs only to us (started from Explorer or
+        // Visual Studio); leave it alone when started from a terminal.
+        if (GetConsoleProcessList(new uint[2], 2) == 1) FreeConsole();
+        ApplicationConfiguration.Initialize();
+        Application.Run(new EditorForm(path));
+        return 0;
+    }
+
+    // One PNG per sheet next to the PDF: name-1.png, name-2.png ...
+    static int WritePngs(Network net, string pdfPath, RenderOptions opts)
+    {
+        var (sheets, _) = GdiSheet.RenderAll(net, opts);
+        string stem = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(pdfPath))!, Path.GetFileNameWithoutExtension(pdfPath));
+        for (int i = 0; i < sheets.Count; i++) sheets[i].SavePng($"{stem}-{i + 1}.png");
+        Console.WriteLine($"Wrote {sheets.Count} PNG image(s) ({Path.GetFileName(stem)}-1.png ...).");
+        return 0;
     }
 
     static void PrintUsage()
     {
         Console.WriteLine("Usage:");
-        Console.WriteLine("  FiberBlueprint <network.json> [output.pdf] [--no-overview] [--no-schedule]");
+        Console.WriteLine("  FiberBlueprint                            open the editor window (same as --gui)");
+        Console.WriteLine("  FiberBlueprint --gui [network.json]       open the editor window, optionally with a file");
+        Console.WriteLine("  FiberBlueprint <network.json> [output.pdf] [--no-overview] [--no-schedule] [--png]");
         Console.WriteLine("  FiberBlueprint --check <network.json>     validate only, no PDF");
         Console.WriteLine("  FiberBlueprint --new [network.json]       build a network by answering questions");
     }

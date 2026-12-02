@@ -1,31 +1,36 @@
-using System;
-using System.Linq;
-using System.Collections.Generic;
-
 namespace FiberBlueprint;
+
+// One sheet of the drawing set, for the editor's sheet list.
+public record SheetInfo(string Title, Splitter? Splitter);
 
 public class RenderOptions
 {
-    public bool Overview { get; set; } = true;   // sheet 1: every splitter and how they connect
-    public bool Schedule { get; set; } = true;   // last sheet(s): table of every cable
+    public bool Overview { get; set; } = true;   // first sheet(s): every splitter and how they connect
+    public bool Schedule { get; set; } = true;   // last sheet(s): table of every cable + totals
 }
 
-// Render a Network to PDF:
-//   overview sheet -> one detail sheet per splitter -> cable schedule.
+// Draws a Network as a set of blueprint sheets:
+//   overview sheet(s) -> one detail sheet per splitter -> cable schedule.
+// Drawing goes through ISheet, so the same code makes the PDF and the editor preview.
 public static class BlueprintRenderer
 {
     // Letter landscape (points).
-    const double PageW = 792, PageH = 612, Margin = 24, TitleBlockW = 150;
+    public const double PageW = 792, PageH = 612;
+    const double Margin = 24, TitleBlockW = 150;
     const double TbX = PageW - Margin - TitleBlockW;          // left edge of title block
     const double DrawLeft = Margin + 14, DrawRight = TbX - 14; // drawing area
     const int ScheduleRowsPerPage = 34;
 
+    // Overview layout.
+    const double OvTop = Margin + 46, OvBottom = PageH - Margin - 30;
+    const double BandHead = 14, BandGap = 8, MinSlotH = 44, MaxSlotH = 64;
+
     // 12-fiber color code; port N -> (N-1) % 12.
-    static readonly string[] FiberNames =
+    public static readonly string[] FiberNames =
         { "blue", "orange", "green", "brown", "slate", "white",
           "red", "black", "yellow", "violet", "rose", "aqua" };
 
-    static readonly (double r, double g, double b)[] FiberColors =
+    public static readonly (double r, double g, double b)[] FiberColors =
     {
         (0.00, 0.20, 0.90), (1.00, 0.50, 0.00), (0.00, 0.65, 0.20), (0.50, 0.30, 0.10),
         (0.45, 0.50, 0.55), (0.70, 0.70, 0.70), (0.90, 0.10, 0.10), (0.00, 0.00, 0.00),
@@ -38,49 +43,139 @@ public static class BlueprintRenderer
     static readonly (double, double, double) Shade = (0.93, 0.93, 0.93);
     static readonly (double, double, double) LightShade = (0.97, 0.97, 0.97);
 
-    record ScheduleRow(Cable Cable, SplitterRef From, string To);
+    // Rows of the cable schedule: one per cable, then a totals block.
+    abstract record Row;
+    record CableRow(Cable Cable, SplitterRef From, string To) : Row;
+    record TotalsHeading : Row;
+    record TotalRow(string Label, int Cables, double Feet, int NoLength, bool Grand) : Row;
+
+    // Everything needed to lay out the sheet set, worked out once.
+    class Plan
+    {
+        public required Network Net;
+        public required Topology Topo;
+        public List<List<Pedestal>> OverviewPages = new();
+        public Dictionary<Splitter, int> SheetOf = new();          // splitter -> its detail sheet
+        public Dictionary<Splitter, int> OverviewSheetOf = new();  // splitter -> overview sheet it is drawn on
+        public List<Row> Rows = new();
+        public int SchedulePages;
+        public int Total;
+    }
 
     public static int Render(Network net, string path, RenderOptions? opts = null)
     {
-        opts ??= new RenderOptions();
-        var topo = new Topology(net);
         var doc = new PdfDocument();
-
-        var rows = topo.All
-            .SelectMany(r => r.Splitter.Cables.OrderBy(c => c.Port)
-                .Select(c => new ScheduleRow(c, r, topo.IsDrop(c) ? c.Endpoint : $"splitter {c.Feeds}")))
-            .ToList();
-
-        int overviewSheets = opts.Overview ? 1 : 0;
-        int schedulePages = opts.Schedule && rows.Count > 0
-            ? (rows.Count + ScheduleRowsPerPage - 1) / ScheduleRowsPerPage : 0;
-        int total = overviewSheets + topo.All.Count + schedulePages;
-
-        // Sheet number of each splitter's detail sheet, for cross references.
-        var sheetOf = new Dictionary<Splitter, int>();
-        for (int i = 0; i < topo.All.Count; i++)
-            sheetOf[topo.All[i].Splitter] = overviewSheets + 1 + i;
-
-        int sheet = 1;
-        if (opts.Overview)
-            DrawOverview(doc.AddPage(PageW, PageH), net, topo, sheetOf, sheet++, total);
-        foreach (var r in topo.All)
-            DrawDetail(doc.AddPage(PageW, PageH), net, topo, r, sheetOf, sheet++, total);
-        for (int p = 0; p < schedulePages; p++)
-            DrawSchedule(doc.AddPage(PageW, PageH), net, sheetOf,
-                rows.Skip(p * ScheduleRowsPerPage).Take(ScheduleRowsPerPage).ToList(),
-                rows.Count, p + 1, schedulePages, sheet++, total);
-
+        Draw(net, opts, () => doc.AddPage(PageW, PageH));
         doc.Save(path);
         return doc.PageCount;
     }
 
+    // Draws every sheet, asking newSheet() for a fresh surface each time.
+    // Returns what each sheet shows, in order.
+    public static List<SheetInfo> Draw(Network net, RenderOptions? opts, Func<ISheet> newSheet)
+    {
+        opts ??= new RenderOptions();
+        var plan = MakePlan(net, opts);
+        var info = new List<SheetInfo>();
+
+        int sheet = 1;
+        int ov = plan.OverviewPages.Count;
+        for (int i = 0; i < ov; i++)
+        {
+            info.Add(new SheetInfo($"{sheet}: System overview" + (ov > 1 ? $" ({i + 1} of {ov})" : ""), null));
+            DrawOverview(newSheet(), plan, i, sheet++);
+        }
+        foreach (var r in plan.Topo.All)
+        {
+            info.Add(new SheetInfo($"{sheet}: {r.Pedestal.Name} - {r.Splitter.Name}", r.Splitter));
+            DrawDetail(newSheet(), plan, r, sheet++);
+        }
+        for (int p = 0; p < plan.SchedulePages; p++)
+        {
+            info.Add(new SheetInfo($"{sheet}: Cable schedule" + (plan.SchedulePages > 1 ? $" ({p + 1} of {plan.SchedulePages})" : ""), null));
+            DrawSchedule(newSheet(), plan,
+                plan.Rows.Skip(p * ScheduleRowsPerPage).Take(ScheduleRowsPerPage).ToList(), p + 1, sheet++);
+        }
+        return info;
+    }
+
+    static Plan MakePlan(Network net, RenderOptions opts)
+    {
+        var topo = new Topology(net);
+        var plan = new Plan { Net = net, Topo = topo };
+
+        if (opts.Overview && topo.All.Count > 0)
+            plan.OverviewPages = SplitOverview(net, topo);
+        for (int i = 0; i < plan.OverviewPages.Count; i++)
+            foreach (var sp in plan.OverviewPages[i].SelectMany(p => p.Splitters))
+                plan.OverviewSheetOf[sp] = i + 1;
+
+        int ov = plan.OverviewPages.Count;
+        for (int i = 0; i < topo.All.Count; i++)
+            plan.SheetOf[topo.All[i].Splitter] = ov + 1 + i;
+
+        if (opts.Schedule)
+        {
+            foreach (var r in topo.All)
+                foreach (var c in r.Splitter.Cables.OrderBy(c => c.Port))
+                    plan.Rows.Add(new CableRow(c, r, topo.IsDrop(c) ? c.Endpoint : $"splitter {c.Feeds}"));
+            if (plan.Rows.Count > 0)
+            {
+                plan.Rows.Add(new TotalsHeading());
+                foreach (var ped in net.Pedestals)
+                    plan.Rows.Add(Totals(ped.Name, ped.Splitters.SelectMany(s => s.Cables), false));
+                plan.Rows.Add(Totals("ALL PEDESTALS", topo.All.SelectMany(r => r.Splitter.Cables), true));
+            }
+            plan.SchedulePages = (plan.Rows.Count + ScheduleRowsPerPage - 1) / ScheduleRowsPerPage;
+        }
+
+        plan.Total = ov + topo.All.Count + plan.SchedulePages;
+        return plan;
+    }
+
+    static TotalRow Totals(string label, IEnumerable<Cable> cables, bool grand)
+    {
+        var list = cables.ToList();
+        return new TotalRow(label, list.Count, list.Sum(c => c.LengthFt ?? 0), list.Count(c => c.LengthFt == null), grand);
+    }
+
+    // How many rows of splitter boxes a pedestal band needs on the overview.
+    static int SlotsOf(Pedestal p, Topology topo) =>
+        p.Splitters.Count == 0 ? 1 : p.Splitters.GroupBy(s => topo.DepthOf(s)).Max(g => g.Count());
+
+    // Packs pedestals onto overview sheets, in order, so each sheet stays readable.
+    // A pedestal is never split; one too big for a sheet gets a sheet of its own.
+    static List<List<Pedestal>> SplitOverview(Network net, Topology topo)
+    {
+        double room = OvBottom - OvTop;
+        var pages = new List<List<Pedestal>>();
+        var cur = new List<Pedestal>();
+        double used = 0;
+        foreach (var ped in net.Pedestals)
+        {
+            double need = BandHead + BandGap + SlotsOf(ped, topo) * MinSlotH;
+            if (cur.Count > 0 && used + need > room)
+            {
+                pages.Add(cur);
+                cur = new List<Pedestal>();
+                used = 0;
+            }
+            cur.Add(ped);
+            used += need;
+        }
+        if (cur.Count > 0) pages.Add(cur);
+        return pages;
+    }
+
+    static string Ft(double feet) => $"{feet:#,0.#} ft";
+
     // ---------- shared frame + title block ----------
 
-    // Draws the border, heading and title block. Returns the next free y in the title block.
-    static double DrawFrame(PdfPage page, Network net, string heading,
-        IEnumerable<(string label, string value)> fields, int sheetNo, int sheetCount)
+    // Draws the border, heading and title block.
+    static void DrawFrame(ISheet page, Plan plan, string heading,
+        IEnumerable<(string label, string value)> fields, int sheetNo)
     {
+        var net = plan.Net;
         page.StrokeColor(Black);
         page.LineWidth(1.5);
         page.Rect(Margin, Margin, PageW - 2 * Margin, PageH - 2 * Margin);
@@ -110,15 +205,14 @@ public static class BlueprintRenderer
         foreach (var (label, value) in fields) Field(label, value);
         Field("REVISION", string.IsNullOrWhiteSpace(net.Revision) ? "-" : net.Revision);
         Field("DRAWN BY", string.IsNullOrWhiteSpace(net.DrawnBy) ? "-" : net.DrawnBy);
-        Field("SHEET", $"{sheetNo} of {sheetCount}");
+        Field("SHEET", $"{sheetNo} of {plan.Total}");
 
         page.FillColor(Black);
         page.Text(DrawLeft, Margin + 26, heading, 14, bold: true);
-        return ty;
     }
 
     // Two-column swatch list of the 12 fiber colors, at the bottom of the title block.
-    static void DrawColorLegend(PdfPage page)
+    static void DrawColorLegend(ISheet page)
     {
         double y = PageH - Margin - 104;
         page.FillColor(Gray);
@@ -137,50 +231,61 @@ public static class BlueprintRenderer
         }
     }
 
-    // ---------- sheet 1: system overview ----------
+    // ---------- overview sheet(s) ----------
 
-    static void DrawOverview(PdfPage page, Network net, Topology topo,
-        Dictionary<Splitter, int> sheetOf, int sheetNo, int sheetCount)
+    static void DrawOverview(ISheet page, Plan plan, int index, int sheetNo)
     {
+        var net = plan.Net;
+        var topo = plan.Topo;
+        var peds = plan.OverviewPages[index];
+        int pages = plan.OverviewPages.Count;
+
         var allCables = topo.All.SelectMany(r => r.Splitter.Cables).ToList();
         int drops = allCables.Count(topo.IsDrop);
-        int spare = topo.All.Sum(r => r.Splitter.Ratio - r.Splitter.Cables.Count);
+        int spare = topo.All.Sum(r => Math.Max(0, r.Splitter.Ratio - r.Splitter.Cables.Count));
         int crossLinks = topo.Links.Count(l => l.CrossesPedestal);
+        double feet = allCables.Sum(c => c.LengthFt ?? 0);
 
-        DrawFrame(page, net, "System overview", new[]
+        var fields = new List<(string, string)>
         {
             ("PEDESTALS", net.Pedestals.Count.ToString()),
             ("SPLITTERS", topo.All.Count.ToString()),
             ("DROP CABLES", drops.ToString()),
             ("SPARE PORTS", spare.ToString()),
             ("LINKS BETWEEN PEDESTALS", crossLinks.ToString()),
-        }, sheetNo, sheetCount);
+            ("TOTAL CABLE LENGTH", feet > 0 ? Ft(feet) : "-"),
+        };
+        if (pages > 1) fields.Insert(0, ("OVERVIEW SHEET", $"{index + 1} of {pages}"));
+        DrawFrame(page, plan, pages > 1 ? $"System overview ({index + 1} of {pages})" : "System overview",
+            fields, sheetNo);
 
-        double top = Margin + 46, bottom = PageH - Margin - 30;
-        const double inputW = 70, boxW = 96, bandHead = 14, bandGap = 8;
+        const double inputW = 70, boxW = 96;
 
-        // Columns by depth: the first splitter on the left, the ones it feeds to its right.
-        int levels = topo.All.Count == 0 ? 1 : topo.All.Max(r => topo.DepthOf(r.Splitter)) + 1;
+        // Columns by depth (same on every overview sheet): the first splitter on the left,
+        // the ones it feeds to its right.
+        int levels = topo.All.Max(r => topo.DepthOf(r.Splitter)) + 1;
         double x0 = DrawLeft + inputW;
         double colStep = levels > 1 ? Math.Min(210, (DrawRight - x0 - boxW) / (levels - 1)) : 0;
 
-        // Rows by pedestal: each pedestal is a dashed band; splitters at the same depth stack inside it.
-        var bands = net.Pedestals.Select(p =>
+        // Rows by pedestal: each pedestal is a dashed band; splitters at the same depth stack
+        // inside it, sorted by the port that feeds them so lines cross less.
+        var bands = peds.Select(p =>
         {
-            var byDepth = p.Splitters.GroupBy(s => topo.DepthOf(s)).ToDictionary(g => g.Key, g => g.ToList());
-            int slots = byDepth.Count == 0 ? 1 : byDepth.Values.Max(l => l.Count);
-            return (ped: p, byDepth, slots);
+            var byDepth = p.Splitters.GroupBy(s => topo.DepthOf(s)).ToDictionary(
+                g => g.Key,
+                g => g.OrderBy(s => topo.FeedPath(s), Comparer<List<int>>.Create(Topology.CompareFeedPaths)).ToList());
+            return (ped: p, byDepth, slots: SlotsOf(p, topo));
         }).ToList();
 
         int totalSlots = Math.Max(1, bands.Sum(b => b.slots));
-        double slotH = Math.Min(64, (bottom - top - bands.Count * (bandHead + bandGap)) / totalSlots);
-        double boxH = Math.Max(12, Math.Min(42, slotH - 10));
+        double slotH = Math.Min(MaxSlotH, (OvBottom - OvTop - bands.Count * (BandHead + BandGap)) / totalSlots);
+        double boxH = Math.Max(12, Math.Min(42, slotH - 16));
 
         var boxes = new Dictionary<Splitter, (double x, double y)>();
-        double y = top;
+        double y = OvTop;
         foreach (var band in bands)
         {
-            double bandH = bandHead + band.slots * slotH;
+            double bandH = BandHead + band.slots * slotH;
             page.StrokeColor(Gray);
             page.LineWidth(0.7);
             page.Dash(4, 3);
@@ -191,24 +296,37 @@ public static class BlueprintRenderer
 
             foreach (var (depth, list) in band.byDepth)
                 for (int k = 0; k < list.Count; k++)
-                    boxes[list[k]] = (x0 + depth * colStep, y + bandHead + k * slotH + (slotH - boxH) / 2);
+                    boxes[list[k]] = (x0 + depth * colStep, y + BandHead + k * slotH + (slotH - boxH) / 2);
 
-            y += bandH + bandGap;
+            y += bandH + BandGap;
         }
 
+        double PortY((double x, double y) b, Splitter s, int port) => b.y + boxH * (port - 0.5) / Math.Max(1, s.Ratio);
+
         // Links between splitters (drawn first so boxes sit on top).
-        var linksFrom = new Dictionary<Splitter, int>();
-        foreach (var link in topo.Links)
+        // Each on-sheet link gets its own vertical "lane" in the gap after its parent's
+        // column, numbered per column, so buses from different parents never overlap.
+        var onSheet = topo.Links.Where(l => boxes.ContainsKey(l.From.Splitter) && boxes.ContainsKey(l.To.Splitter))
+            .OrderBy(l => boxes[l.From.Splitter].x).ThenBy(l => boxes[l.From.Splitter].y).ThenBy(l => l.Cable.Port)
+            .ToList();
+        var lane = new Dictionary<FeedLink, (int index, int count)>();
+        foreach (var col in onSheet.GroupBy(l => boxes[l.From.Splitter].x))
         {
-            if (!boxes.TryGetValue(link.From.Splitter, out var p) || !boxes.TryGetValue(link.To.Splitter, out var c))
-                continue;
+            var list = col.ToList();
+            for (int i = 0; i < list.Count; i++) lane[list[i]] = (i, list.Count);
+        }
+
+        foreach (var link in onSheet)
+        {
+            var p = boxes[link.From.Splitter];
+            var c = boxes[link.To.Splitter];
             int port = link.Cable.Port;
-            double sy = p.y + boxH * (port - 0.5) / link.From.Splitter.Ratio;
+            double sy = PortY(p, link.From.Splitter, port);
             double ey = c.y + boxH / 2;
-            int idx = linksFrom.TryGetValue(link.From.Splitter, out var n) ? n : 0;
-            linksFrom[link.From.Splitter] = idx + 1;
-            double gap = c.x - (p.x + boxW);
-            double xm = p.x + boxW + 10 + Math.Min(idx * 5, Math.Max(0, gap - 60));
+            var (li, lc) = lane[link];
+            double room = Math.Max(0, c.x - (p.x + boxW) - 70);   // keep space for the label
+            double step = lc > 1 ? Math.Min(5, room / (lc - 1)) : 0;
+            double xm = p.x + boxW + 8 + li * step;
 
             page.StrokeColor(FiberColors[(port - 1) % 12]);
             page.LineWidth(link.CrossesPedestal ? 1.7 : 1.2);
@@ -219,10 +337,37 @@ public static class BlueprintRenderer
             page.Solid();
 
             // Label sits just left of the child box so it never crosses the vertical bus lines.
-            int room = (int)((c.x - xm - 10) / (6.5 * 0.52));
-            string label = Fit($"{link.Cable.Label} p{port}", Math.Max(4, room));
+            double xmax = p.x + boxW + 8 + (lc - 1) * step;
+            int fit = (int)((c.x - xmax - 10) / (6.5 * 0.52));
+            string label = Fit($"{link.Cable.Label} p{port}", Math.Max(4, fit));
             page.FillColor(Black);
             page.Text(c.x - 4 - PdfPage.TextWidth(label, 6.5), ey - 3, label, 6.5);
+        }
+
+        // Links to splitters drawn on another overview sheet: a short stub at each port,
+        // and one note under the parent box saying where they continue.
+        foreach (var group in topo.Links.Where(l => boxes.ContainsKey(l.From.Splitter) && !boxes.ContainsKey(l.To.Splitter))
+                     .GroupBy(l => l.From.Splitter))
+        {
+            var p = boxes[group.Key];
+            foreach (var link in group)
+            {
+                double sy = PortY(p, group.Key, link.Cable.Port);
+                page.StrokeColor(FiberColors[(link.Cable.Port - 1) % 12]);
+                page.LineWidth(1.7);
+                page.Dash(3, 2);
+                page.Line(p.x + boxW, sy, p.x + boxW + 14, sy);
+                page.Solid();
+                page.FillColor(Black);
+                page.Text(p.x + boxW + 15, sy + 2, ">", 6);
+            }
+            string note = string.Join("; ", group
+                .GroupBy(l => plan.OverviewSheetOf.GetValueOrDefault(l.To.Splitter))
+                .OrderBy(g => g.Key)
+                .Select(g => $"{string.Join(", ", g.Select(l => $"p{l.Cable.Port} {l.To.Splitter.Name}"))} on sheet {g.Key}"));
+            int chars = (int)((colStep > 0 ? colStep : boxW + 60) / (5.5 * 0.52));
+            page.FillColor(Gray);
+            page.Text(p.x, p.y + boxH + 7, Fit("> " + note, chars), 5.5);
         }
 
         // Splitter boxes.
@@ -230,16 +375,31 @@ public static class BlueprintRenderer
         {
             if (!boxes.TryGetValue(r.Splitter, out var b)) continue;
             var sp = r.Splitter;
+            double my = b.y + boxH / 2;
 
-            if (!topo.FedBy.ContainsKey(sp))
+            if (!topo.FedBy.TryGetValue(sp, out var feed))
             {
                 // Network input stub.
-                double my = b.y + boxH / 2;
                 page.StrokeColor(Black);
                 page.LineWidth(1.8);
                 page.Line(DrawLeft, my, b.x, my);
                 page.FillColor(Gray);
                 page.Text(DrawLeft, my - 4, Fit(sp.Input, 20), 6.5);
+            }
+            else if (!boxes.ContainsKey(feed.From.Splitter))
+            {
+                // Fed from a splitter drawn on another overview sheet.
+                page.StrokeColor(FiberColors[(feed.Cable.Port - 1) % 12]);
+                page.LineWidth(1.7);
+                page.Dash(5, 2.5);
+                page.Line(b.x - 40, my, b.x, my);
+                page.Solid();
+                page.FillColor(Black);
+                int ov = plan.OverviewSheetOf.GetValueOrDefault(feed.From.Splitter);
+                string from = $"from {feed.From.Splitter.Name} p{feed.Cable.Port} (sheet {ov})";
+                double maxW = b.x - DrawLeft - 4;
+                string fitted = Fit(from, Math.Max(6, (int)(maxW / (6.5 * 0.52))));
+                page.Text(b.x - 2 - PdfPage.TextWidth(fitted, 6.5), my - 4, fitted, 6.5);
             }
 
             page.FillColor(White);
@@ -256,7 +416,7 @@ public static class BlueprintRenderer
                 if (boxH >= 34)
                 {
                     page.FillColor(Gray);
-                    page.Text(b.x + 5, b.y + 31, $"see sheet {sheetOf[sp]}", 6.5);
+                    page.Text(b.x + 5, b.y + 31, $"see sheet {plan.SheetOf[sp]}", 6.5);
                 }
             }
             else
@@ -283,28 +443,31 @@ public static class BlueprintRenderer
 
     // ---------- detail sheet: one splitter ----------
 
-    static void DrawDetail(PdfPage page, Network net, Topology topo, SplitterRef r,
-        Dictionary<Splitter, int> sheetOf, int sheetNo, int sheetCount)
+    static void DrawDetail(ISheet page, Plan plan, SplitterRef r, int sheetNo)
     {
+        var topo = plan.Topo;
         var ped = r.Pedestal;
         var sp = r.Splitter;
         topo.FedBy.TryGetValue(sp, out var feed);
         int used = sp.Cables.Count;
+        int ratio = Math.Max(1, sp.Ratio);
+        double feet = sp.Cables.Sum(c => c.LengthFt ?? 0);
 
         string fedFrom = feed != null ? $"{feed.From.Splitter.Name} port {feed.Cable.Port}" : sp.Input;
-        DrawFrame(page, net, $"{ped.Name} - {sp.Name} (1:{sp.Ratio} splitter)", new[]
+        DrawFrame(page, plan, $"{ped.Name} - {sp.Name} (1:{sp.Ratio} splitter)", new[]
         {
             ("PEDESTAL", ped.Name),
             ("SPLITTER", $"{sp.Name}  1:{sp.Ratio}"),
             ("FED FROM", fedFrom),
-            ("PORTS USED", $"{used} of {sp.Ratio} ({sp.Ratio - used} spare)"),
-        }, sheetNo, sheetCount);
+            ("PORTS USED", $"{used} of {sp.Ratio} ({Math.Max(0, sp.Ratio - used)} spare)"),
+            ("CABLE LENGTH", feet > 0 ? Ft(feet) : "-"),
+        }, sheetNo);
         DrawColorLegend(page);
 
         // Splitter box: one row per output port.
         double top = Margin + 60, bottom = PageH - Margin - 20;
-        double rowH = Math.Min(34, (bottom - top) / sp.Ratio);
-        double boxH = rowH * sp.Ratio;
+        double rowH = Math.Min(34, (bottom - top) / ratio);
+        double boxH = rowH * ratio;
         double boxX = 210, boxW = 16;
 
         page.StrokeColor(Black);
@@ -332,7 +495,7 @@ public static class BlueprintRenderer
             page.Text(Margin + 16, midY + 25, Fit($"cable {feed.Cable.Label} ({FiberNames[(feed.Cable.Port - 1) % 12]})", 32), 8);
             page.FillColor(Gray);
             string from = feed.CrossesPedestal ? $"from {feed.From.Pedestal.Name}, " : "";
-            page.Text(Margin + 16, midY + 36, Fit($"{from}see sheet {sheetOf[feed.From.Splitter]}", 34), 7);
+            page.Text(Margin + 16, midY + 36, Fit($"{from}see sheet {plan.SheetOf[feed.From.Splitter]}", 34), 7);
         }
         else
         {
@@ -357,12 +520,24 @@ public static class BlueprintRenderer
                 page.LineWidth(isFeed ? 2.4 : 1.6);
                 page.Line(boxX + boxW, y, 420, y);
                 page.FillColor(Black);
-                page.Text(300, y - 3, Fit(cable.Label, 18), 8);
+                string label = Fit(cable.Label, 18);
+                page.Text(300, y - 3, label, 8);
+                if (cable.LengthFt is double len)
+                {
+                    string ft = Ft(len);
+                    double lx = 300 + PdfPage.TextWidth(label, 8) + 5;
+                    if (lx + PdfPage.TextWidth(ft, 6.5) < 418)
+                    {
+                        page.FillColor(Gray);
+                        page.Text(lx, y - 3, ft, 6.5);
+                        page.FillColor(Black);
+                    }
+                }
                 page.Text(426, y + 3, Fit(cable.Connector, 8), 8);
 
                 string end = cable.Endpoint;
                 if (isFeed && topo.ByName.TryGetValue(cable.Feeds!, out var child))
-                    end = $"-> {child.Splitter.Name} (sheet {sheetOf[child.Splitter]})";
+                    end = $"-> {child.Splitter.Name} (sheet {plan.SheetOf[child.Splitter]})";
                 page.Text(466, y + 3, Fit(end, 26), 8, bold: true);
             }
             else
@@ -377,22 +552,26 @@ public static class BlueprintRenderer
 
     // ---------- cable schedule ----------
 
-    static void DrawSchedule(PdfPage page, Network net, Dictionary<Splitter, int> sheetOf,
-        List<ScheduleRow> rows, int totalCables, int pageNo, int pageCount, int sheetNo, int sheetCount)
+    static void DrawSchedule(ISheet page, Plan plan, List<Row> rows, int pageNo, int sheetNo)
     {
+        int pageCount = plan.SchedulePages;
+        int cableCount = plan.Rows.OfType<CableRow>().Count();
+        double feet = plan.Rows.OfType<CableRow>().Sum(r => r.Cable.LengthFt ?? 0);
         string heading = pageCount > 1 ? $"Cable schedule (page {pageNo} of {pageCount})" : "Cable schedule";
-        DrawFrame(page, net, heading, new[]
+        DrawFrame(page, plan, heading, new[]
         {
             ("CONTENTS", "Cable schedule"),
-            ("CABLES", totalCables.ToString()),
-        }, sheetNo, sheetCount);
+            ("CABLES", cableCount.ToString()),
+            ("TOTAL CABLE LENGTH", feet > 0 ? Ft(feet) : "-"),
+        }, sheetNo);
 
         // Column x positions and max characters.
         (string title, double x, int chars)[] cols =
         {
-            ("CABLE", DrawLeft + 4, 14), ("FROM SPLITTER / PORT", DrawLeft + 80, 22),
-            ("FIBER", DrawLeft + 196, 9), ("CONN.", DrawLeft + 254, 8), ("TO", DrawLeft + 300, 30),
-            ("PEDESTAL", DrawLeft + 466, 18), ("SHEET", DrawLeft + 540, 4),
+            ("CABLE", DrawLeft + 4, 13), ("FROM / PORT", DrawLeft + 64, 18),
+            ("FIBER", DrawLeft + 140, 7), ("CONN.", DrawLeft + 192, 7), ("TO", DrawLeft + 228, 22),
+            ("PEDESTAL", DrawLeft + 318, 14), ("LENGTH", DrawLeft + 378, 9), ("NOTES", DrawLeft + 420, 25),
+            ("SHEET", DrawLeft + 524, 4),
         };
 
         double y = Margin + 46;
@@ -405,30 +584,61 @@ public static class BlueprintRenderer
 
         for (int i = 0; i < rows.Count; i++)
         {
-            var row = rows[i];
-            int port = row.Cable.Port;
-            if (i % 2 == 1)
-            {
-                page.FillColor(LightShade);
-                page.Rect(DrawLeft, y, DrawRight - DrawLeft, rowH, fill: true);
-            }
             double ty = y + 10;
-            page.FillColor(Black);
-            page.Text(cols[0].x, ty, Fit(row.Cable.Label, cols[0].chars), 7.5, bold: true);
-            page.Text(cols[1].x, ty, Fit($"{row.From.Splitter.Name} / {port}", cols[1].chars), 7.5);
+            switch (rows[i])
+            {
+                case CableRow row:
+                {
+                    int port = row.Cable.Port;
+                    var fiberIdx = ((port - 1) % 12 + 12) % 12;
+                    if (i % 2 == 1)
+                    {
+                        page.FillColor(LightShade);
+                        page.Rect(DrawLeft, y, DrawRight - DrawLeft, rowH, fill: true);
+                    }
+                    page.FillColor(Black);
+                    page.Text(cols[0].x, ty, Fit(row.Cable.Label, cols[0].chars), 7.5, bold: true);
+                    page.Text(cols[1].x, ty, Fit($"{row.From.Splitter.Name} / {port}", cols[1].chars), 7.5);
 
-            page.FillColor(FiberColors[(port - 1) % 12]);
-            page.Rect(cols[2].x, ty - 6.5, 9, 7, fill: true);
-            page.StrokeColor(Gray);
-            page.LineWidth(0.4);
-            page.Rect(cols[2].x, ty - 6.5, 9, 7);
-            page.FillColor(Black);
-            page.Text(cols[2].x + 12, ty, FiberNames[(port - 1) % 12], 7.5);
+                    page.FillColor(FiberColors[fiberIdx]);
+                    page.Rect(cols[2].x, ty - 6.5, 9, 7, fill: true);
+                    page.StrokeColor(Gray);
+                    page.LineWidth(0.4);
+                    page.Rect(cols[2].x, ty - 6.5, 9, 7);
+                    page.FillColor(Black);
+                    page.Text(cols[2].x + 12, ty, FiberNames[fiberIdx], 7.5);
 
-            page.Text(cols[3].x, ty, Fit(row.Cable.Connector, cols[3].chars), 7.5);
-            page.Text(cols[4].x, ty, Fit(row.To, cols[4].chars), 7.5);
-            page.Text(cols[5].x, ty, Fit(row.From.Pedestal.Name, cols[5].chars), 7.5);
-            page.Text(cols[6].x, ty, sheetOf[row.From.Splitter].ToString(), 7.5);
+                    page.Text(cols[3].x, ty, Fit(row.Cable.Connector, cols[3].chars), 7.5);
+                    page.Text(cols[4].x, ty, Fit(row.To, cols[4].chars), 7.5);
+                    page.Text(cols[5].x, ty, Fit(row.From.Pedestal.Name, cols[5].chars), 7.5);
+                    page.Text(cols[6].x, ty, row.Cable.LengthFt is double len ? Ft(len) : "-", 7.5);
+                    page.Text(cols[7].x, ty, Fit(row.Cable.Notes, cols[7].chars), 7.5);
+                    page.Text(cols[8].x, ty, plan.SheetOf[row.From.Splitter].ToString(), 7.5);
+                    break;
+                }
+                case TotalsHeading:
+                    page.FillColor(Shade);
+                    page.Rect(DrawLeft, y, DrawRight - DrawLeft, rowH, fill: true);
+                    page.FillColor(Black);
+                    page.Text(cols[0].x, ty, "TOTALS", 7, bold: true);
+                    page.Text(cols[4].x, ty, "CABLES", 7, bold: true);
+                    page.Text(cols[6].x, ty, "LENGTH", 7, bold: true);
+                    page.Text(cols[7].x, ty, "WITHOUT LENGTH", 7, bold: true);
+                    break;
+                case TotalRow t:
+                    if (t.Grand)
+                    {
+                        page.StrokeColor(Black);
+                        page.LineWidth(0.8);
+                        page.Line(DrawLeft, y, DrawRight, y);
+                    }
+                    page.FillColor(Black);
+                    page.Text(cols[0].x, ty, Fit(t.Label, 40), 7.5, bold: t.Grand);
+                    page.Text(cols[4].x, ty, t.Cables.ToString(), 7.5, bold: t.Grand);
+                    page.Text(cols[6].x, ty, t.Feet > 0 ? Ft(t.Feet) : "-", 7.5, bold: t.Grand);
+                    page.Text(cols[7].x, ty, t.NoLength == 0 ? "-" : $"{t.NoLength} cable(s)", 7.5, bold: t.Grand);
+                    break;
+            }
             y += rowH;
         }
 

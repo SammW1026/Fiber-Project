@@ -1,5 +1,10 @@
 {
   "profiles": {
+    "Editor window": {
+      "commandName": "Project",
+      "commandLineArgs": "--gui samples/demolarge.json",
+      "workingDirectory": "$(ProjectDir)"
+    },
     "Demo (medium network)": {
       "commandName": "Project",
       "commandLineArgs": "samples/demomedium.json output/demomedium.pdf",
@@ -10,12 +15,17 @@
       "commandLineArgs": "samples/demolarge.json output/demolarge.pdf",
       "workingDirectory": "$(ProjectDir)"
     },
+    "Demo (huge network, split overview)": {
+      "commandName": "Project",
+      "commandLineArgs": "samples/demohuge.json output/demohuge.pdf",
+      "workingDirectory": "$(ProjectDir)"
+    },
     "Validate only (bad sample)": {
       "commandName": "Project",
       "commandLineArgs": "--check samples/badfeedsloop.json",
       "workingDirectory": "$(ProjectDir)"
     },
-    "Interactive builder": {
+    "Interactive builder (console)": {
       "commandName": "Project",
       "commandLineArgs": "--new output/mynetwork.json",
       "workingDirectory": "$(ProjectDir)"

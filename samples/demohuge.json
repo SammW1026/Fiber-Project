@@ -1,0 +1,1637 @@
+{
+  "name": "Prairie Ridge Community Build",
+  "revision": "D",
+  "drawnBy": "CSC 461 project",
+  "pedestals": [
+    {
+      "name": "Main Pedestal",
+      "splitters": [
+        {
+          "name": "OLT A",
+          "ratio": 4,
+          "input": "OLT shelf 1 slot 1 PON 1",
+          "cables": [
+            {
+              "port": 1,
+              "label": "CBL#1-01",
+              "endpoint": "A1 splitter",
+              "feeds": "A1",
+              "lengthFt": 900
+            },
+            {
+              "port": 2,
+              "label": "CBL#1-02",
+              "endpoint": "A2 splitter",
+              "feeds": "A2",
+              "lengthFt": 2100
+            },
+            {
+              "port": 3,
+              "label": "CBL#1-03",
+              "endpoint": "A3 splitter",
+              "feeds": "A3",
+              "lengthFt": 2100
+            },
+            {
+              "port": 4,
+              "label": "CBL#1-04",
+              "endpoint": "A4 splitter",
+              "feeds": "A4",
+              "lengthFt": 650
+            }
+          ]
+        },
+        {
+          "name": "A1",
+          "ratio": 8,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "CBL#2-01",
+              "endpoint": "A1.1 splitter",
+              "feeds": "A1.1",
+              "lengthFt": 760
+            },
+            {
+              "port": 2,
+              "label": "CBL#2-02",
+              "endpoint": "A1.2 splitter",
+              "feeds": "A1.2",
+              "lengthFt": 760
+            },
+            {
+              "port": 3,
+              "label": "CBL#2-03",
+              "endpoint": "A1.3 splitter",
+              "feeds": "A1.3",
+              "lengthFt": 760
+            },
+            {
+              "port": 4,
+              "label": "CBL#2-04",
+              "endpoint": "A1.4 splitter",
+              "feeds": "A1.4",
+              "lengthFt": 520
+            },
+            {
+              "port": 5,
+              "label": "CBL#2-05",
+              "endpoint": "A1.5 splitter",
+              "feeds": "A1.5",
+              "lengthFt": 520
+            },
+            {
+              "port": 7,
+              "label": "CBL#2-07",
+              "endpoint": "Spare drop to future lot",
+              "lengthFt": 200
+            }
+          ]
+        },
+        {
+          "name": "A1.3",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D23-01",
+              "endpoint": "671 Pine St",
+              "lengthFt": 450
+            },
+            {
+              "port": 2,
+              "label": "D23-02",
+              "endpoint": "642 Elm St",
+              "lengthFt": 195
+            },
+            {
+              "port": 3,
+              "label": "D23-03",
+              "endpoint": "452 Elm St",
+              "lengthFt": 190
+            },
+            {
+              "port": 4,
+              "label": "D23-04",
+              "endpoint": "833 Cedar St",
+              "lengthFt": 345
+            },
+            {
+              "port": 5,
+              "label": "D23-05",
+              "endpoint": "464 Hickory St",
+              "lengthFt": 210
+            },
+            {
+              "port": 6,
+              "label": "D23-06",
+              "endpoint": "806 Maple St",
+              "lengthFt": 565
+            },
+            {
+              "port": 7,
+              "label": "D23-07",
+              "endpoint": "339 Oak St",
+              "lengthFt": 505
+            },
+            {
+              "port": 8,
+              "label": "D23-08",
+              "endpoint": "446 Oak St",
+              "lengthFt": 265
+            },
+            {
+              "port": 9,
+              "label": "D23-09",
+              "endpoint": "980 Oak St",
+              "lengthFt": 515
+            },
+            {
+              "port": 10,
+              "label": "D23-10",
+              "endpoint": "346 Birch St",
+              "lengthFt": 325
+            },
+            {
+              "port": 11,
+              "label": "D23-11",
+              "endpoint": "618 Aspen St",
+              "lengthFt": 535
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ridge Pedestal",
+      "splitters": [
+        {
+          "name": "A2",
+          "ratio": 8,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "CBL#3-01",
+              "endpoint": "A2.1 splitter",
+              "feeds": "A2.1",
+              "lengthFt": 520
+            },
+            {
+              "port": 2,
+              "label": "CBL#3-02",
+              "endpoint": "A2.2 splitter",
+              "feeds": "A2.2",
+              "lengthFt": 300
+            },
+            {
+              "port": 3,
+              "label": "CBL#3-03",
+              "endpoint": "A2.3 splitter",
+              "feeds": "A2.3",
+              "lengthFt": 520
+            },
+            {
+              "port": 4,
+              "label": "CBL#3-04",
+              "endpoint": "A2.4 splitter",
+              "feeds": "A2.4",
+              "lengthFt": 760
+            },
+            {
+              "port": 5,
+              "label": "CBL#3-05",
+              "endpoint": "A2.5 splitter",
+              "feeds": "A2.5",
+              "lengthFt": 1100
+            },
+            {
+              "port": 7,
+              "label": "CBL#3-07",
+              "endpoint": "Spare drop to future lot",
+              "lengthFt": 200
+            }
+          ]
+        },
+        {
+          "name": "A1.1",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D21-01",
+              "endpoint": "317 Spruce St",
+              "lengthFt": 180
+            },
+            {
+              "port": 2,
+              "label": "D21-02",
+              "endpoint": "662 Hickory St",
+              "lengthFt": 345
+            },
+            {
+              "port": 3,
+              "label": "D21-03",
+              "endpoint": "359 Oak St",
+              "lengthFt": 530
+            },
+            {
+              "port": 4,
+              "label": "D21-04",
+              "endpoint": "863 Oak St",
+              "lengthFt": 355
+            },
+            {
+              "port": 5,
+              "label": "D21-05",
+              "endpoint": "497 Hickory St",
+              "lengthFt": 250
+            },
+            {
+              "port": 6,
+              "label": "D21-06",
+              "endpoint": "380 Aspen St",
+              "lengthFt": 535
+            },
+            {
+              "port": 7,
+              "label": "D21-07",
+              "endpoint": "864 Willow St",
+              "lengthFt": 340
+            },
+            {
+              "port": 8,
+              "label": "D21-08",
+              "endpoint": "809 Spruce St",
+              "lengthFt": 325
+            },
+            {
+              "port": 9,
+              "label": "D21-09",
+              "endpoint": "651 Willow St",
+              "lengthFt": 435
+            },
+            {
+              "port": 10,
+              "label": "D21-10",
+              "endpoint": "435 Oak St",
+              "lengthFt": 575
+            },
+            {
+              "port": 11,
+              "label": "D21-11",
+              "endpoint": "684 Birch St",
+              "lengthFt": 550
+            },
+            {
+              "port": 12,
+              "label": "D21-12",
+              "endpoint": "101 Willow St",
+              "lengthFt": 245
+            }
+          ]
+        },
+        {
+          "name": "A1.4",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D24-01",
+              "endpoint": "435 Elm St",
+              "lengthFt": 470
+            },
+            {
+              "port": 2,
+              "label": "D24-02",
+              "endpoint": "784 Maple St",
+              "lengthFt": 150
+            },
+            {
+              "port": 3,
+              "label": "D24-03",
+              "endpoint": "751 Oak St",
+              "lengthFt": 170
+            },
+            {
+              "port": 4,
+              "label": "D24-04",
+              "endpoint": "959 Ash St",
+              "lengthFt": 125
+            },
+            {
+              "port": 5,
+              "label": "D24-05",
+              "endpoint": "597 Pine St",
+              "lengthFt": 155
+            },
+            {
+              "port": 6,
+              "label": "D24-06",
+              "endpoint": "114 Cedar St",
+              "lengthFt": 230
+            },
+            {
+              "port": 7,
+              "label": "D24-07",
+              "endpoint": "404 Pine St",
+              "lengthFt": 105
+            },
+            {
+              "port": 8,
+              "label": "D24-08",
+              "endpoint": "457 Cedar St",
+              "lengthFt": 90
+            }
+          ]
+        },
+        {
+          "name": "A2.3",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D33-01",
+              "endpoint": "590 Oak St",
+              "lengthFt": 290
+            },
+            {
+              "port": 2,
+              "label": "D33-02",
+              "endpoint": "874 Pine St",
+              "lengthFt": 360
+            },
+            {
+              "port": 3,
+              "label": "D33-03",
+              "endpoint": "230 Birch St",
+              "lengthFt": 390
+            },
+            {
+              "port": 4,
+              "label": "D33-04",
+              "endpoint": "391 Birch St",
+              "lengthFt": 550
+            },
+            {
+              "port": 5,
+              "label": "D33-05",
+              "endpoint": "909 Ash St",
+              "lengthFt": 230
+            },
+            {
+              "port": 6,
+              "label": "D33-06",
+              "endpoint": "117 Birch St",
+              "lengthFt": 205
+            },
+            {
+              "port": 7,
+              "label": "D33-07",
+              "endpoint": "405 Willow St",
+              "lengthFt": 125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Creek Pedestal",
+      "splitters": [
+        {
+          "name": "A1.2",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D22-01",
+              "endpoint": "312 Oak St",
+              "lengthFt": 580
+            },
+            {
+              "port": 2,
+              "label": "D22-02",
+              "endpoint": "101 Hickory St",
+              "lengthFt": 170
+            },
+            {
+              "port": 3,
+              "label": "D22-03",
+              "endpoint": "148 Pine St",
+              "lengthFt": 455
+            },
+            {
+              "port": 4,
+              "label": "D22-04",
+              "endpoint": "195 Willow St",
+              "lengthFt": 255
+            },
+            {
+              "port": 5,
+              "label": "D22-05",
+              "endpoint": "275 Pine St",
+              "lengthFt": 590
+            },
+            {
+              "port": 6,
+              "label": "D22-06",
+              "endpoint": "707 Aspen St",
+              "lengthFt": 305
+            },
+            {
+              "port": 7,
+              "label": "D22-07",
+              "endpoint": "932 Aspen St",
+              "lengthFt": 405
+            },
+            {
+              "port": 8,
+              "label": "D22-08",
+              "endpoint": "126 Elm St",
+              "lengthFt": 110
+            },
+            {
+              "port": 9,
+              "label": "D22-09",
+              "endpoint": "996 Walnut St",
+              "lengthFt": 565
+            },
+            {
+              "port": 10,
+              "label": "D22-10",
+              "endpoint": "778 Birch St",
+              "lengthFt": 435
+            },
+            {
+              "port": 11,
+              "label": "D22-11",
+              "endpoint": "324 Hickory St",
+              "lengthFt": 595
+            },
+            {
+              "port": 12,
+              "label": "D22-12",
+              "endpoint": "624 Walnut St",
+              "lengthFt": 390
+            },
+            {
+              "port": 13,
+              "label": "D22-13",
+              "endpoint": "336 Oak St",
+              "lengthFt": 295
+            }
+          ]
+        },
+        {
+          "name": "A1.5",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D25-01",
+              "endpoint": "953 Ash St",
+              "lengthFt": 325
+            },
+            {
+              "port": 2,
+              "label": "D25-02",
+              "endpoint": "567 Cedar St",
+              "lengthFt": 360
+            },
+            {
+              "port": 3,
+              "label": "D25-03",
+              "endpoint": "684 Hickory St",
+              "lengthFt": 530
+            },
+            {
+              "port": 4,
+              "label": "D25-04",
+              "endpoint": "200 Walnut St",
+              "lengthFt": 395
+            },
+            {
+              "port": 5,
+              "label": "D25-05",
+              "endpoint": "475 Birch St",
+              "lengthFt": 240
+            },
+            {
+              "port": 6,
+              "label": "D25-06",
+              "endpoint": "780 Pine St",
+              "lengthFt": 165
+            },
+            {
+              "port": 7,
+              "label": "D25-07",
+              "endpoint": "615 Elm St",
+              "lengthFt": 210
+            },
+            {
+              "port": 8,
+              "label": "D25-08",
+              "endpoint": "219 Aspen St",
+              "lengthFt": 185
+            },
+            {
+              "port": 9,
+              "label": "D25-09",
+              "endpoint": "697 Maple St",
+              "lengthFt": 380
+            },
+            {
+              "port": 10,
+              "label": "D25-10",
+              "endpoint": "328 Oak St",
+              "lengthFt": 530
+            },
+            {
+              "port": 11,
+              "label": "D25-11",
+              "endpoint": "586 Aspen St",
+              "lengthFt": 320
+            },
+            {
+              "port": 12,
+              "label": "D25-12",
+              "endpoint": "944 Spruce St",
+              "lengthFt": 390
+            }
+          ]
+        },
+        {
+          "name": "A2.1",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D31-01",
+              "endpoint": "287 Willow St",
+              "lengthFt": 535
+            },
+            {
+              "port": 2,
+              "label": "D31-02",
+              "endpoint": "356 Elm St",
+              "lengthFt": 270
+            },
+            {
+              "port": 3,
+              "label": "D31-03",
+              "endpoint": "309 Elm St",
+              "lengthFt": 185
+            },
+            {
+              "port": 4,
+              "label": "D31-04",
+              "endpoint": "714 Aspen St",
+              "lengthFt": 510
+            },
+            {
+              "port": 5,
+              "label": "D31-05",
+              "endpoint": "674 Birch St",
+              "lengthFt": 365
+            },
+            {
+              "port": 6,
+              "label": "D31-06",
+              "endpoint": "907 Hickory St",
+              "lengthFt": 140
+            },
+            {
+              "port": 7,
+              "label": "D31-07",
+              "endpoint": "979 Willow St",
+              "lengthFt": 505
+            },
+            {
+              "port": 8,
+              "label": "D31-08",
+              "endpoint": "357 Ash St",
+              "lengthFt": 365
+            },
+            {
+              "port": 9,
+              "label": "D31-09",
+              "endpoint": "915 Elm St",
+              "lengthFt": 320
+            },
+            {
+              "port": 10,
+              "label": "D31-10",
+              "endpoint": "473 Ash St",
+              "lengthFt": 225
+            },
+            {
+              "port": 11,
+              "label": "D31-11",
+              "endpoint": "375 Pine St",
+              "lengthFt": 495
+            }
+          ]
+        },
+        {
+          "name": "A2.4",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D34-01",
+              "endpoint": "726 Spruce St",
+              "lengthFt": 130
+            },
+            {
+              "port": 2,
+              "label": "D34-02",
+              "endpoint": "205 Ash St",
+              "lengthFt": 535
+            },
+            {
+              "port": 3,
+              "label": "D34-03",
+              "endpoint": "184 Aspen St",
+              "lengthFt": 90
+            },
+            {
+              "port": 4,
+              "label": "D34-04",
+              "endpoint": "716 Pine St",
+              "lengthFt": 260
+            },
+            {
+              "port": 5,
+              "label": "D34-05",
+              "endpoint": "886 Maple St",
+              "lengthFt": 355
+            },
+            {
+              "port": 6,
+              "label": "D34-06",
+              "endpoint": "528 Cedar St",
+              "lengthFt": 595
+            },
+            {
+              "port": 7,
+              "label": "D34-07",
+              "endpoint": "491 Walnut St",
+              "lengthFt": 335
+            },
+            {
+              "port": 8,
+              "label": "D34-08",
+              "endpoint": "189 Aspen St",
+              "lengthFt": 395
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mill Pedestal",
+      "splitters": [
+        {
+          "name": "A3",
+          "ratio": 8,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "CBL#4-01",
+              "endpoint": "A3.1 splitter",
+              "feeds": "A3.1",
+              "lengthFt": 520
+            },
+            {
+              "port": 2,
+              "label": "CBL#4-02",
+              "endpoint": "A3.2 splitter",
+              "feeds": "A3.2",
+              "lengthFt": 300
+            },
+            {
+              "port": 3,
+              "label": "CBL#4-03",
+              "endpoint": "A3.3 splitter",
+              "feeds": "A3.3",
+              "lengthFt": 300
+            },
+            {
+              "port": 4,
+              "label": "CBL#4-04",
+              "endpoint": "A3.4 splitter",
+              "feeds": "A3.4",
+              "lengthFt": 1100
+            },
+            {
+              "port": 5,
+              "label": "CBL#4-05",
+              "endpoint": "A3.5 splitter",
+              "feeds": "A3.5",
+              "lengthFt": 760
+            },
+            {
+              "port": 7,
+              "label": "CBL#4-07",
+              "endpoint": "Spare drop to future lot",
+              "lengthFt": 200
+            }
+          ]
+        },
+        {
+          "name": "A2.2",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D32-01",
+              "endpoint": "793 Willow St",
+              "lengthFt": 110
+            },
+            {
+              "port": 2,
+              "label": "D32-02",
+              "endpoint": "755 Hickory St",
+              "lengthFt": 435
+            },
+            {
+              "port": 3,
+              "label": "D32-03",
+              "endpoint": "834 Elm St",
+              "lengthFt": 150
+            },
+            {
+              "port": 4,
+              "label": "D32-04",
+              "endpoint": "193 Cedar St",
+              "lengthFt": 125
+            },
+            {
+              "port": 5,
+              "label": "D32-05",
+              "endpoint": "455 Pine St",
+              "lengthFt": 85
+            },
+            {
+              "port": 6,
+              "label": "D32-06",
+              "endpoint": "165 Ash St",
+              "lengthFt": 335
+            },
+            {
+              "port": 7,
+              "label": "D32-07",
+              "endpoint": "913 Ash St",
+              "lengthFt": 85
+            },
+            {
+              "port": 8,
+              "label": "D32-08",
+              "endpoint": "890 Willow St",
+              "lengthFt": 335
+            },
+            {
+              "port": 9,
+              "label": "D32-09",
+              "endpoint": "386 Ash St",
+              "lengthFt": 255
+            }
+          ]
+        },
+        {
+          "name": "A2.5",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D35-01",
+              "endpoint": "990 Aspen St",
+              "lengthFt": 575
+            },
+            {
+              "port": 2,
+              "label": "D35-02",
+              "endpoint": "256 Elm St",
+              "lengthFt": 320
+            },
+            {
+              "port": 3,
+              "label": "D35-03",
+              "endpoint": "741 Walnut St",
+              "lengthFt": 170
+            },
+            {
+              "port": 4,
+              "label": "D35-04",
+              "endpoint": "421 Ash St",
+              "lengthFt": 480
+            },
+            {
+              "port": 5,
+              "label": "D35-05",
+              "endpoint": "130 Maple St",
+              "lengthFt": 425
+            },
+            {
+              "port": 6,
+              "label": "D35-06",
+              "endpoint": "701 Cedar St",
+              "lengthFt": 175
+            },
+            {
+              "port": 7,
+              "label": "D35-07",
+              "endpoint": "984 Hickory St",
+              "lengthFt": 495
+            },
+            {
+              "port": 8,
+              "label": "D35-08",
+              "endpoint": "684 Ash St",
+              "lengthFt": 320
+            },
+            {
+              "port": 9,
+              "label": "D35-09",
+              "endpoint": "951 Ash St",
+              "lengthFt": 460
+            },
+            {
+              "port": 10,
+              "label": "D35-10",
+              "endpoint": "806 Hickory St",
+              "lengthFt": 280
+            },
+            {
+              "port": 11,
+              "label": "D35-11",
+              "endpoint": "738 Oak St",
+              "lengthFt": 295
+            },
+            {
+              "port": 12,
+              "label": "D35-12",
+              "endpoint": "104 Walnut St",
+              "lengthFt": 370
+            },
+            {
+              "port": 13,
+              "label": "D35-13",
+              "endpoint": "741 Aspen St",
+              "lengthFt": 130
+            }
+          ]
+        },
+        {
+          "name": "A3.3",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D43-01",
+              "endpoint": "485 Aspen St",
+              "lengthFt": 225
+            },
+            {
+              "port": 2,
+              "label": "D43-02",
+              "endpoint": "925 Elm St",
+              "lengthFt": 475
+            },
+            {
+              "port": 3,
+              "label": "D43-03",
+              "endpoint": "951 Birch St",
+              "lengthFt": 125
+            },
+            {
+              "port": 4,
+              "label": "D43-04",
+              "endpoint": "318 Aspen St",
+              "lengthFt": 255
+            },
+            {
+              "port": 5,
+              "label": "D43-05",
+              "endpoint": "221 Walnut St",
+              "lengthFt": 80
+            },
+            {
+              "port": 6,
+              "label": "D43-06",
+              "endpoint": "890 Ash St",
+              "lengthFt": 275
+            },
+            {
+              "port": 7,
+              "label": "D43-07",
+              "endpoint": "650 Willow St",
+              "lengthFt": 575
+            },
+            {
+              "port": 8,
+              "label": "D43-08",
+              "endpoint": "893 Birch St",
+              "lengthFt": 180
+            },
+            {
+              "port": 9,
+              "label": "D43-09",
+              "endpoint": "786 Pine St",
+              "lengthFt": 345
+            },
+            {
+              "port": 10,
+              "label": "D43-10",
+              "endpoint": "167 Hickory St",
+              "lengthFt": 315
+            },
+            {
+              "port": 11,
+              "label": "D43-11",
+              "endpoint": "176 Oak St",
+              "lengthFt": 230
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orchard Pedestal",
+      "splitters": [
+        {
+          "name": "A3.1",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D41-01",
+              "endpoint": "267 Elm St",
+              "lengthFt": 185
+            },
+            {
+              "port": 2,
+              "label": "D41-02",
+              "endpoint": "180 Pine St",
+              "lengthFt": 190
+            },
+            {
+              "port": 3,
+              "label": "D41-03",
+              "endpoint": "113 Spruce St",
+              "lengthFt": 170
+            },
+            {
+              "port": 4,
+              "label": "D41-04",
+              "endpoint": "476 Oak St",
+              "lengthFt": 560
+            },
+            {
+              "port": 5,
+              "label": "D41-05",
+              "endpoint": "109 Walnut St",
+              "lengthFt": 485
+            },
+            {
+              "port": 6,
+              "label": "D41-06",
+              "endpoint": "989 Maple St",
+              "lengthFt": 220
+            },
+            {
+              "port": 7,
+              "label": "D41-07",
+              "endpoint": "637 Hickory St",
+              "lengthFt": 350
+            },
+            {
+              "port": 8,
+              "label": "D41-08",
+              "endpoint": "295 Walnut St",
+              "lengthFt": 295
+            },
+            {
+              "port": 9,
+              "label": "D41-09",
+              "endpoint": "307 Pine St",
+              "lengthFt": 200
+            },
+            {
+              "port": 10,
+              "label": "D41-10",
+              "endpoint": "981 Pine St",
+              "lengthFt": 135
+            }
+          ]
+        },
+        {
+          "name": "A3.4",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D44-01",
+              "endpoint": "936 Cedar St",
+              "lengthFt": 470
+            },
+            {
+              "port": 2,
+              "label": "D44-02",
+              "endpoint": "610 Oak St",
+              "lengthFt": 180
+            },
+            {
+              "port": 3,
+              "label": "D44-03",
+              "endpoint": "907 Ash St",
+              "lengthFt": 215
+            },
+            {
+              "port": 4,
+              "label": "D44-04",
+              "endpoint": "993 Ash St",
+              "lengthFt": 250
+            },
+            {
+              "port": 5,
+              "label": "D44-05",
+              "endpoint": "138 Oak St",
+              "lengthFt": 490
+            },
+            {
+              "port": 6,
+              "label": "D44-06",
+              "endpoint": "374 Ash St",
+              "lengthFt": 520
+            },
+            {
+              "port": 7,
+              "label": "D44-07",
+              "endpoint": "675 Ash St",
+              "lengthFt": 410
+            },
+            {
+              "port": 8,
+              "label": "D44-08",
+              "endpoint": "360 Elm St",
+              "lengthFt": 535
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prairie Pedestal",
+      "splitters": [
+        {
+          "name": "A3.2",
+          "ratio": 32,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D42-01",
+              "endpoint": "949 Spruce St",
+              "lengthFt": 290
+            },
+            {
+              "port": 2,
+              "label": "D42-02",
+              "endpoint": "129 Elm St",
+              "lengthFt": 170
+            },
+            {
+              "port": 3,
+              "label": "D42-03",
+              "endpoint": "186 Hickory St",
+              "lengthFt": 380
+            },
+            {
+              "port": 4,
+              "label": "D42-04",
+              "endpoint": "451 Maple St",
+              "lengthFt": 570
+            },
+            {
+              "port": 5,
+              "label": "D42-05",
+              "endpoint": "948 Spruce St",
+              "lengthFt": 590
+            },
+            {
+              "port": 6,
+              "label": "D42-06",
+              "endpoint": "140 Aspen St",
+              "lengthFt": 320
+            },
+            {
+              "port": 7,
+              "label": "D42-07",
+              "endpoint": "559 Cedar St",
+              "lengthFt": 515
+            },
+            {
+              "port": 8,
+              "label": "D42-08",
+              "endpoint": "544 Ash St",
+              "lengthFt": 380
+            },
+            {
+              "port": 9,
+              "label": "D42-09",
+              "endpoint": "745 Ash St",
+              "lengthFt": 85
+            },
+            {
+              "port": 10,
+              "label": "D42-10",
+              "endpoint": "198 Walnut St",
+              "lengthFt": 595
+            }
+          ]
+        },
+        {
+          "name": "A3.5",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D45-01",
+              "endpoint": "309 Hickory St",
+              "lengthFt": 400
+            },
+            {
+              "port": 2,
+              "label": "D45-02",
+              "endpoint": "756 Birch St",
+              "lengthFt": 340
+            },
+            {
+              "port": 3,
+              "label": "D45-03",
+              "endpoint": "769 Birch St",
+              "lengthFt": 295
+            },
+            {
+              "port": 4,
+              "label": "D45-04",
+              "endpoint": "673 Hickory St",
+              "lengthFt": 455
+            },
+            {
+              "port": 5,
+              "label": "D45-05",
+              "endpoint": "624 Walnut St",
+              "lengthFt": 325
+            },
+            {
+              "port": 6,
+              "label": "D45-06",
+              "endpoint": "427 Birch St",
+              "lengthFt": 420
+            },
+            {
+              "port": 7,
+              "label": "D45-07",
+              "endpoint": "130 Willow St",
+              "lengthFt": 480
+            },
+            {
+              "port": 8,
+              "label": "D45-08",
+              "endpoint": "132 Willow St",
+              "lengthFt": 250
+            },
+            {
+              "port": 9,
+              "label": "D45-09",
+              "endpoint": "465 Pine St",
+              "lengthFt": 480
+            },
+            {
+              "port": 10,
+              "label": "D45-10",
+              "endpoint": "119 Maple St",
+              "lengthFt": 585
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lake Pedestal",
+      "splitters": [
+        {
+          "name": "A4",
+          "ratio": 8,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "CBL#5-01",
+              "endpoint": "A4.1 splitter",
+              "feeds": "A4.1",
+              "lengthFt": 760
+            },
+            {
+              "port": 2,
+              "label": "CBL#5-02",
+              "endpoint": "A4.2 splitter",
+              "feeds": "A4.2",
+              "lengthFt": 760
+            },
+            {
+              "port": 3,
+              "label": "CBL#5-03",
+              "endpoint": "A4.3 splitter",
+              "feeds": "A4.3",
+              "lengthFt": 760
+            },
+            {
+              "port": 4,
+              "label": "CBL#5-04",
+              "endpoint": "A4.4 splitter",
+              "feeds": "A4.4",
+              "lengthFt": 300
+            },
+            {
+              "port": 5,
+              "label": "CBL#5-05",
+              "endpoint": "A4.5 splitter",
+              "feeds": "A4.5",
+              "lengthFt": 1100
+            },
+            {
+              "port": 7,
+              "label": "CBL#5-07",
+              "endpoint": "Spare drop to future lot",
+              "lengthFt": 200
+            }
+          ]
+        },
+        {
+          "name": "A4.3",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D53-01",
+              "endpoint": "213 Birch St",
+              "lengthFt": 160
+            },
+            {
+              "port": 2,
+              "label": "D53-02",
+              "endpoint": "912 Elm St",
+              "lengthFt": 325
+            },
+            {
+              "port": 3,
+              "label": "D53-03",
+              "endpoint": "741 Birch St",
+              "lengthFt": 395
+            },
+            {
+              "port": 4,
+              "label": "D53-04",
+              "endpoint": "968 Oak St",
+              "lengthFt": 80
+            },
+            {
+              "port": 5,
+              "label": "D53-05",
+              "endpoint": "205 Spruce St",
+              "lengthFt": 270
+            },
+            {
+              "port": 6,
+              "label": "D53-06",
+              "endpoint": "873 Cedar St",
+              "lengthFt": 580
+            },
+            {
+              "port": 7,
+              "label": "D53-07",
+              "endpoint": "716 Oak St",
+              "lengthFt": 480
+            },
+            {
+              "port": 8,
+              "label": "D53-08",
+              "endpoint": "107 Cedar St",
+              "lengthFt": 235
+            },
+            {
+              "port": 9,
+              "label": "D53-09",
+              "endpoint": "757 Willow St",
+              "lengthFt": 385
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quarry Pedestal",
+      "splitters": [
+        {
+          "name": "A4.1",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D51-01",
+              "endpoint": "130 Ash St",
+              "lengthFt": 525
+            },
+            {
+              "port": 2,
+              "label": "D51-02",
+              "endpoint": "242 Elm St",
+              "lengthFt": 225
+            },
+            {
+              "port": 3,
+              "label": "D51-03",
+              "endpoint": "744 Willow St",
+              "lengthFt": 450
+            },
+            {
+              "port": 4,
+              "label": "D51-04",
+              "endpoint": "821 Walnut St",
+              "lengthFt": 155
+            },
+            {
+              "port": 5,
+              "label": "D51-05",
+              "endpoint": "432 Spruce St",
+              "lengthFt": 420
+            },
+            {
+              "port": 6,
+              "label": "D51-06",
+              "endpoint": "247 Maple St",
+              "lengthFt": 140
+            },
+            {
+              "port": 7,
+              "label": "D51-07",
+              "endpoint": "698 Spruce St",
+              "lengthFt": 370
+            },
+            {
+              "port": 8,
+              "label": "D51-08",
+              "endpoint": "593 Willow St",
+              "lengthFt": 160
+            },
+            {
+              "port": 9,
+              "label": "D51-09",
+              "endpoint": "977 Walnut St",
+              "lengthFt": 290
+            },
+            {
+              "port": 10,
+              "label": "D51-10",
+              "endpoint": "620 Willow St",
+              "lengthFt": 300
+            },
+            {
+              "port": 11,
+              "label": "D51-11",
+              "endpoint": "369 Hickory St",
+              "lengthFt": 85
+            },
+            {
+              "port": 12,
+              "label": "D51-12",
+              "endpoint": "362 Hickory St",
+              "lengthFt": 580
+            },
+            {
+              "port": 13,
+              "label": "D51-13",
+              "endpoint": "682 Spruce St",
+              "lengthFt": 345
+            }
+          ]
+        },
+        {
+          "name": "A4.4",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D54-01",
+              "endpoint": "989 Cedar St",
+              "lengthFt": 480
+            },
+            {
+              "port": 2,
+              "label": "D54-02",
+              "endpoint": "937 Willow St",
+              "lengthFt": 590
+            },
+            {
+              "port": 3,
+              "label": "D54-03",
+              "endpoint": "100 Birch St",
+              "lengthFt": 85
+            },
+            {
+              "port": 4,
+              "label": "D54-04",
+              "endpoint": "666 Walnut St",
+              "lengthFt": 500
+            },
+            {
+              "port": 5,
+              "label": "D54-05",
+              "endpoint": "344 Oak St",
+              "lengthFt": 545
+            },
+            {
+              "port": 6,
+              "label": "D54-06",
+              "endpoint": "658 Walnut St",
+              "lengthFt": 455
+            },
+            {
+              "port": 7,
+              "label": "D54-07",
+              "endpoint": "760 Birch St",
+              "lengthFt": 160
+            },
+            {
+              "port": 8,
+              "label": "D54-08",
+              "endpoint": "178 Hickory St",
+              "lengthFt": 540
+            },
+            {
+              "port": 9,
+              "label": "D54-09",
+              "endpoint": "315 Oak St",
+              "lengthFt": 135
+            },
+            {
+              "port": 10,
+              "label": "D54-10",
+              "endpoint": "116 Cedar St",
+              "lengthFt": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Depot Pedestal",
+      "splitters": [
+        {
+          "name": "A4.2",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D52-01",
+              "endpoint": "665 Walnut St",
+              "lengthFt": 175
+            },
+            {
+              "port": 2,
+              "label": "D52-02",
+              "endpoint": "890 Elm St",
+              "lengthFt": 90
+            },
+            {
+              "port": 3,
+              "label": "D52-03",
+              "endpoint": "110 Spruce St",
+              "lengthFt": 175
+            },
+            {
+              "port": 4,
+              "label": "D52-04",
+              "endpoint": "330 Oak St",
+              "lengthFt": 415
+            },
+            {
+              "port": 5,
+              "label": "D52-05",
+              "endpoint": "102 Cedar St",
+              "lengthFt": 390
+            },
+            {
+              "port": 6,
+              "label": "D52-06",
+              "endpoint": "327 Aspen St",
+              "lengthFt": 305
+            },
+            {
+              "port": 7,
+              "label": "D52-07",
+              "endpoint": "333 Maple St",
+              "lengthFt": 160
+            },
+            {
+              "port": 8,
+              "label": "D52-08",
+              "endpoint": "730 Elm St",
+              "lengthFt": 480
+            },
+            {
+              "port": 9,
+              "label": "D52-09",
+              "endpoint": "219 Hickory St",
+              "lengthFt": 575
+            },
+            {
+              "port": 10,
+              "label": "D52-10",
+              "endpoint": "383 Hickory St",
+              "lengthFt": 535
+            },
+            {
+              "port": 11,
+              "label": "D52-11",
+              "endpoint": "819 Elm St",
+              "lengthFt": 315
+            },
+            {
+              "port": 12,
+              "label": "D52-12",
+              "endpoint": "351 Oak St",
+              "lengthFt": 340
+            },
+            {
+              "port": 13,
+              "label": "D52-13",
+              "endpoint": "705 Hickory St",
+              "lengthFt": 550
+            }
+          ]
+        },
+        {
+          "name": "A4.5",
+          "ratio": 16,
+          "input": "",
+          "cables": [
+            {
+              "port": 1,
+              "label": "D55-01",
+              "endpoint": "898 Hickory St",
+              "lengthFt": 575
+            },
+            {
+              "port": 2,
+              "label": "D55-02",
+              "endpoint": "251 Pine St",
+              "lengthFt": 295
+            },
+            {
+              "port": 3,
+              "label": "D55-03",
+              "endpoint": "223 Birch St",
+              "lengthFt": 590
+            },
+            {
+              "port": 4,
+              "label": "D55-04",
+              "endpoint": "533 Hickory St",
+              "lengthFt": 555
+            },
+            {
+              "port": 5,
+              "label": "D55-05",
+              "endpoint": "409 Aspen St",
+              "lengthFt": 310
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

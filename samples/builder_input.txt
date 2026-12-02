@@ -10,10 +10,12 @@ OLT port 2
 Branch
 
 
+350
 next
 
 
 Pump House
+
 
 
 
@@ -26,11 +28,13 @@ Branch
 
 House 1
 
+120
 2
 
 
 House 2
 LC-APC
+95
 
 
 

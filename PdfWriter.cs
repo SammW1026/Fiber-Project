@@ -3,10 +3,24 @@ using System.Text;
 
 namespace FiberBlueprint;
 
+// A drawing surface for one blueprint sheet. Coordinates are points with the
+// origin at the top-left. PdfPage writes PDF; the editor window has a second
+// implementation (GdiSheet) that draws the same sheet on screen or to a PNG.
+public interface ISheet
+{
+    void StrokeColor((double r, double g, double b) c);
+    void FillColor((double r, double g, double b) c);
+    void LineWidth(double w);
+    void Line(double x1, double y1, double x2, double y2);
+    void Rect(double x, double y, double w, double h, bool fill = false);
+    void Dash(double on, double off);   // dashed lines until Solid() is called
+    void Solid();
+    void Text(double x, double y, string text, double size, bool bold = false); // (x,y) = left end of baseline
+}
+
 // Minimal PDF writer used by the blueprint code.
-// Supports lines, rectangles, colors and text. Coordinates are points
-// with origin at the top-left.
-public class PdfPage
+// Supports lines, rectangles, colors and text.
+public class PdfPage : ISheet
 {
     public double Width { get; }
     public double Height { get; }
